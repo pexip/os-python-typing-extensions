@@ -1,7 +1,11 @@
 #!/usr/bin/make -f
 
 export PYBUILD_NAME=typing-extensions
-export PYBUILD_TEST_ARGS=--start-directory {dir}/src
 
 %:
-	dh $@ --with python3 --buildsystem=pybuild
+	dh $@ --buildsystem=pybuild
+
+execute_before_dh_sphinxdoc:
+ifeq (,$(findstring nodoc, $(DEB_BUILD_OPTIONS)))
+	python3 -m sphinx -b html -N $(CURDIR)/doc $(CURDIR)/debian/python-typing-extensions-doc/usr/share/doc/python-typing-extensions-doc/html
+endif
