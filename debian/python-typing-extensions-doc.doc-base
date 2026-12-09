@@ -1,0 +1,8 @@
+Document: python-typing-extensions-doc
+Title: typing-extensions Documentation
+Author: Guido van Rossum and others
+Section: Programming/Python
+
+Format: HTML
+Index: /usr/share/doc/python-typing-extensions-doc/html/index.html
+Files: /usr/share/doc/python-typing-extensions-doc/html/*.html
